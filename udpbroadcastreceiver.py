@@ -8,5 +8,6 @@ print(f'Listening for UDP messages on port {PORT}')
 
 while True:
     msg, clientAdr = sock_receiver.recvfrom(3000)
-    print(f'Message from {clientAdr}: {msg.decode()}')
+    message_str: str = msg.decode()
+    print(f'Message from {clientAdr}: {message_str}')
     # broadcast is one way traffic; no response is sent back
